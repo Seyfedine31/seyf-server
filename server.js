@@ -1,11 +1,9 @@
 
 const express = require("express");
-
 const app = express();
 
 app.use(express.json());
 
-// Page d'accueil
 app.get("/", (req, res) => {
     res.json({
         status: "online",
@@ -13,7 +11,6 @@ app.get("/", (req, res) => {
     });
 });
 
-// Réception de données de test
 app.post("/api/data", (req, res) => {
     console.log("Données reçues :", req.body);
 
