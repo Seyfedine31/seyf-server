@@ -1,3 +1,19 @@
+
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+// Page d'accueil
+app.get("/", (req, res) => {
+    res.json({
+        status: "online",
+        server: "Seyf Server"
+    });
+});
+
+// Réception de données de test
 app.post("/api/data", (req, res) => {
     console.log("Données reçues :", req.body);
 
@@ -5,4 +21,10 @@ app.post("/api/data", (req, res) => {
         success: true,
         message: "Données reçues"
     });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log("Seyf Server démarré sur le port " + PORT);
 });
