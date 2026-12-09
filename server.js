@@ -4,19 +4,27 @@ const app = express();
 
 app.use(express.json());
 
+let receivedData = [];
+
 app.get("/", (req, res) => {
-    res.json({
-        status: "online",
-        server: "Seyf Server"
-    });
+    res.send(`
+        <h1>Seyf Server</h1>
+        <h2>Messages reçus</h2>
+        <pre>${JSON.stringify(receivedData, null, 2)}</pre>
+    `);
 });
 
 app.post("/api/data", (req, res) => {
+    receivedData.push({
+        date: new Date().toLocaleString("fr-FR"),
+        data: req.body
+    });
+
     console.log("Données reçues :", req.body);
 
     res.json({
         success: true,
-        message: "Données reçues"
+        message: "Données enregistrées"
     });
 });
 
